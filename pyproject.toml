@@ -6,15 +6,32 @@ readme = "README.md"
 authors = [
     { name = "Chris Kilner", email = "chris@rhiza.fr" }
 ]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["jev", "llm", "structured-outputs", "pydantic", "openai", "ollama", "classification"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
 requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.142.1",
     "jev>=0.3.0",
     "openai>=3.22.1",
+    "pydantic>=2",
     "python-dotenv>=1.2.3",
     "typer>=0.27.2",
+    "typesafe-sdk>=0.7.2,<0.8",
     "uvicorn>=0.54.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/rhiza-fr/jev2structured"
+Issues = "https://github.com/rhiza-fr/jev2structured/issues"
 
 [project.scripts]
 jev2structured = "jev2structured.cli:main"

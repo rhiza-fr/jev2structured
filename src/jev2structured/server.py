@@ -138,7 +138,8 @@ def create_app(targets: Mapping[str, Target] | None = None, *, token: str | None
             status_code=422, content={"detail": exc.errors(include_url=False, include_context=False)}
         )
 
-    @app.exception_handler(TypeError)
+    # ValueError is jev rejecting an input, so its message is for the caller.
+    # Anything else (TypeError included) is a server bug: plain 500, logged.
     @app.exception_handler(ValueError)
     async def bad_request(_: Request, exc: Exception) -> JSONResponse:
         return JSONResponse(status_code=400, content={"detail": str(exc)})

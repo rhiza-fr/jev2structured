@@ -7,11 +7,21 @@ You write the same `@fn` functions, `BaseModel` classes and `decide` calls as wi
 questions jev compiles from your Pydantic return model become a strict JSON schema sent as
 `response_format`. The reply is validated and turned back into your model, fully typed.
 
+This is an independent project. It is not affiliated with or endorsed by TypeSafe, the authors
+of jev and the Jev models, or JevBench.
+
 ## Install
 
+Requires Python 3.14. Not on PyPI; install from GitHub:
+
 ```sh
-uv sync
+uv add git+https://github.com/rhiza-fr/jev2structured
+# or
+pip install git+https://github.com/rhiza-fr/jev2structured
 ```
+
+Pin a release with `@v0.1.0` on the URL. The `jev2structured` and `j2s` commands are installed
+with the package.
 
 Configure with environment variables or `configure(...)`:
 
@@ -103,7 +113,8 @@ uv run jev2structured serve examples.triage:triage examples.triage:Triage --port
 | `POST /fn/{name}/map` | `{"items": [...]}` | list, one request |
 | `GET /health` | | status and target names |
 
-Typed routes validate input and publish their schemas at `/docs` and `/openapi.json`.
+Typed routes validate input and publish their schemas at `/docs` and `/openapi.json`. These two
+pages do not require the token, so anyone who can reach the server can read the target schemas.
 
 `/v1/systemone` makes the server a stand-in for the TypeSafe API. Unmodified `jev` and
 `typesafe_sdk` code works against it:
@@ -117,9 +128,10 @@ faster model.
 
 Server options: `--host` (`JEV2STRUCTURED_HOST`, default `127.0.0.1`), `--port`
 (`JEV2STRUCTURED_PORT`, default `8000`), and `--token` (`JEV2STRUCTURED_TOKEN`), which requires
-`Authorization: Bearer <token>` on every route except `/health`. Error codes: invalid input
-returns 422, a bad or missing model reply returns 502, and an upstream endpoint failure returns
-502.
+`Authorization: Bearer <token>` on every route except `/health`, `/docs` and `/openapi.json`.
+Error codes: invalid input returns 422 (or 400 for input jev rejects), a bad or missing model
+reply returns 502, an upstream endpoint failure returns 502, and any other server error returns
+500 without details.
 
 ### run
 
@@ -207,6 +219,10 @@ Ollama with thinking off. Scored by JevBench's summarizer. "compat" is JevBench'
 `openai_compat` adapter on the same model. Jev 1.13.0 is JevBench's published result on the same
 items. ECE and Brier are over all 231 items, and latency is on a local network.
 
+To reproduce, start `j2s serve --model <model> --no-thinking` and run JevBench's `typesafe`
+adapter with `TYPESAFE_BASE_URL=http://127.0.0.1:8000` (add `--answers probabilities` to the
+server for the probabilities rows).
+
 ```
 system                            acc    hard   ECE    Brier  p50s  p95s  invalid
 j2s labels         qwen3:4b       0.645  0.387  0.355  0.710  0.18  0.72  0
@@ -241,6 +257,15 @@ Jev 1.13.0 (published)            0.866  0.730  -      -      0.67  0.80  0
 ## Development
 
 ```sh
+git clone https://github.com/rhiza-fr/jev2structured
+cd jev2structured
+uv sync
 uv run pytest
 uv run pyright
 ```
+
+The tests use a fake chat-completions client and need no network.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
