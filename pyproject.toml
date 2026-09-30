@@ -1,0 +1,40 @@
+[project]
+name = "jev2structured"
+version = "0.1.0"
+description = "jev's typed decision API, answered by any OpenAI-compatible structured-output endpoint"
+readme = "README.md"
+authors = [
+    { name = "Chris Kilner", email = "chris@rhiza.fr" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.142.1",
+    "jev>=0.3.0",
+    "openai>=3.22.1",
+    "python-dotenv>=1.2.3",
+    "typer>=0.27.2",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+jev2structured = "jev2structured.cli:main"
+j2s = "jev2structured.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pyright>=1.1.414",
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
