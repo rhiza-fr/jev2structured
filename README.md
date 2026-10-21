@@ -242,6 +242,10 @@ Jev 1.13.0 (published)            0.866  0.730  -      -      0.67  0.80  0
 - These are public items only. JevBench's official score also uses sealed held-out items, and
   the public half may be in a model's training data.
 
+[`bench/README.md`](bench/README.md) has the full method and the scripts to re-run it. It also
+compares local decision models (`tev1`, Nimble) and throughput on two GPUs, and lists the pitfalls
+that skewed early measurements.
+
 ## Differences from Jev
 
 - **Probabilities are stated, not calibrated.** In `labels` mode every answer is certain, so

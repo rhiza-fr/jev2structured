@@ -13,3 +13,7 @@ wheels/
 .env
 .env.*
 !.env.example
+
+# Benchmark data (see bench/README.md)
+bench/jevbench/
+bench/runs/
