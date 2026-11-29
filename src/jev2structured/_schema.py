@@ -36,7 +36,7 @@ from typing import Any, Literal
 
 from typesafe_sdk import Choice, Noul, Question, Score, SystemOneResponse
 
-__all__ = ["StructuredOutputError", "Plan", "AnswerMode", "SUM_TOLERANCE", "plan_request", "decode_answers"]
+__all__ = ["SUM_TOLERANCE", "AnswerMode", "Plan", "StructuredOutputError", "decode_answers", "plan_request"]
 
 AnswerMode = Literal["labels", "probabilities"]
 
@@ -91,7 +91,7 @@ def _coerce_question(question: Question) -> Noul | Choice | Score:
     """Accept question objects or the SDK's raw question dictionaries."""
     if isinstance(question, Noul | Choice | Score):
         return question
-    match question.get("type"):
+    match question.get("type"):  # ty: ignore[missing-union-attribute]  # pyright: ignore[reportAttributeAccessIssue]
         case "noul":
             return Noul.model_validate(question)
         case "choice":

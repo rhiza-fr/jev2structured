@@ -27,11 +27,11 @@ from _paths import RUNS, TASK_FILES, use_jevbench
 
 use_jevbench()
 
-from jevbench.adapters import OpenAICompatAdapter, TypeSafeAdapter  # noqa: E402
-from jevbench.budget import Ledger  # noqa: E402
-from jevbench.runner import Runner  # noqa: E402
-from jevbench.summarize import summarize  # noqa: E402
-from jevbench.tasks import dataset_hash, load_jsonl  # noqa: E402
+from jevbench.adapters import OpenAICompatAdapter, TypeSafeAdapter
+from jevbench.budget import Ledger
+from jevbench.runner import Runner
+from jevbench.summarize import summarize
+from jevbench.tasks import dataset_hash, load_jsonl
 
 LENGTH_REFUSAL = "(input is never truncated)"
 
@@ -63,7 +63,7 @@ def main() -> None:
     (out / "raw").mkdir(parents=True)
     tasks = [t for f in TASK_FILES for t in load_jsonl(str(f))][: args.limit]
 
-    kwargs = dict(endpoint=args.endpoint, model=args.model, price_input_per_m=0, price_output_per_m=0)
+    kwargs = {"endpoint": args.endpoint, "model": args.model, "price_input_per_m": 0, "price_output_per_m": 0}
     if args.adapter == "typesafe":
         adapter = RefusalAwareTypeSafe(**kwargs)
     else:

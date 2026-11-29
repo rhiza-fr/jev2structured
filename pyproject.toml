@@ -19,14 +19,14 @@ classifiers = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi>=0.142.1",
+    "fastapi>=0.165.0",
     "jev>=0.3.0",
-    "openai>=3.22.1",
-    "pydantic>=2",
-    "python-dotenv>=1.2.3",
-    "typer>=0.27.2",
-    "typesafe-sdk>=0.7.2,<0.8",
-    "uvicorn>=0.54.0",
+    "openai>=3.60.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "typer>=0.29.3",
+    "typesafe-sdk>=0.7.6,<0.8",
+    "uvicorn>=0.55.0",
 ]
 
 [project.urls]
@@ -43,9 +43,9 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "pyright>=1.1.414",
-    "pytest>=9.1.1",
+    "pytest>=9.2.0",
 ]
 
 [tool.pytest.ini_options]
@@ -55,3 +55,14 @@ testpaths = ["tests"]
 include = ["src"]
 pythonVersion = "3.14"
 typeCheckingMode = "standard"
+
+[tool.ty.src]
+exclude = ["bench"]
+
+[[tool.ty.overrides]]
+include = ["tests/**"]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+invalid-generator-return-type = "ignore"

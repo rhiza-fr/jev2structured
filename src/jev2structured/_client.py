@@ -16,11 +16,16 @@ from collections.abc import Mapping
 from typing import Any
 
 from openai import AsyncOpenAI, OpenAI
-from typesafe_sdk import AsyncTypeSafeClient, Question, SystemOneResponse, TypeSafeClient
+from typesafe_sdk import (
+    AsyncTypeSafeClient,
+    Question,
+    SystemOneResponse,
+    TypeSafeClient,
+)
 
 from jev2structured._schema import AnswerMode, Plan, decode_answers, plan_request
 
-__all__ = ["StructuredClient", "AsyncStructuredClient", "MODEL_ENV"]
+__all__ = ["MODEL_ENV", "AsyncStructuredClient", "StructuredClient"]
 
 MODEL_ENV = "JEV2STRUCTURED_MODEL"
 # Jev model names mean nothing to other endpoints; treat them as "use the default".

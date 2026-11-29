@@ -27,7 +27,7 @@ from pydantic import BaseModel, create_model
 
 import jev2structured as j2s
 
-__all__ = ["Target", "StateInput", "load_target", "load_targets"]
+__all__ = ["StateInput", "Target", "load_target", "load_targets"]
 
 JSONState = str | dict[str, Any] | list[Any]
 

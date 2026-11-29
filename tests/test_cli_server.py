@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from test_adapter import FakeAsyncOpenAI, FakeOpenAI
 from typer.testing import CliRunner
 from typesafe_sdk import SystemOneResponse
 
@@ -16,8 +17,6 @@ from jev2structured import _client
 from jev2structured._targets import load_targets
 from jev2structured.cli import app as cli_app
 from jev2structured.server import create_app
-
-from test_adapter import FakeAsyncOpenAI, FakeOpenAI
 
 ROOT = Path(__file__).resolve().parents[1]
 ANSWER = {"department": "billing", "is_urgent": True, "frustration": "2", "heat": "hot", "team": "payments"}
