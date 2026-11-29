@@ -55,7 +55,7 @@ def _auth(token: str | None) -> Any:
     """A dependency requiring ``Authorization: Bearer <token>`` when a token is set."""
     bearer = HTTPBearer(auto_error=False)
 
-    async def check(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> None:
+    async def check(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> None:  # noqa: B008
         if token is None:
             return
         if credentials is None or not secrets.compare_digest(credentials.credentials, token):
@@ -73,7 +73,7 @@ def _typed_endpoint(body: type[BaseModel], run: Any) -> Any:
     async def endpoint(body: Any) -> Any:
         return await run(body)
 
-    setattr(
+    setattr(  # noqa: B010
         endpoint,
         "__signature__",
         inspect.Signature(
@@ -107,7 +107,7 @@ def _add_target_routes(app: FastAPI, target: Target, auth: Any) -> None:
         f"{path}/map",
         _typed_endpoint(MapInput, map_),
         methods=["POST"],
-        response_model=list[target.result],  # type: ignore[name-defined]
+        response_model=list[target.result],  # type: ignore[name-defined]  # ty: ignore[invalid-type-form]
         summary=f"{target.spec} (batched)",
         description="Each item is one input; all items are answered in one request.",
         dependencies=[auth],

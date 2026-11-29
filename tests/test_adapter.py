@@ -12,7 +12,11 @@ import pytest
 from pydantic import BaseModel, Field
 
 import jev2structured as j2s
-from jev2structured import AsyncStructuredClient, StructuredClient, StructuredOutputError
+from jev2structured import (
+    AsyncStructuredClient,
+    StructuredClient,
+    StructuredOutputError,
+)
 from jev2structured._schema import plan_request
 
 

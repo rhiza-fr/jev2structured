@@ -15,7 +15,7 @@ import sys
 from _paths import JEVBENCH, RUNS, use_jevbench
 
 use_jevbench()
-from jevbench.metrics import ece_top_label  # noqa: E402
+from jevbench.metrics import ece_top_label
 
 PER_TASK = JEVBENCH / "results" / "v1.2" / "jevbench-v1.2-per-task.json"
 PUBLISHED = ["jev-1.13.0", "simplejev-qwen3.8-27b", "system-one-sg"]
@@ -68,7 +68,7 @@ def main() -> None:
         lat = [v[1] for v in tasks.values() if isinstance(v[1], (int, float))]
         rows.append(row(f"[pub] {sysd['display']}", outcomes, [], lat, None, sum(v[0] == "f" for v in tasks.values())))
 
-    f = lambda x, s=".3f": "-" if x is None else format(x, s)  # noqa: E731
+    f = lambda x, s=".3f": "-" if x is None else format(x, s)
     print(
         f"{'system':40} {'n':>4} {'acc':>6} {'easy':>6} {'std':>6} {'hard':>6} {'ECE':>6} {'Brier':>6} {'p50s':>6} {'p95s':>6} {'fail':>4}"
     )
